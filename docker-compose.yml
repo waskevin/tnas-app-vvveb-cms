@@ -1,9 +1,6 @@
 services:
   vvveb-cms:
-    image: 
-drupal/cms
-:
-byte
+    image: drupal/cms:byte
     restart: unless-stopped
     environment:
       TZ: Asia/Shanghai
