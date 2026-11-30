@@ -1,6 +1,10 @@
 services:
   vvveb-cms:
-    image: drupal/cms:byte
+    image: vvveb/vvvebcms@sha256:1a1fe077c6c29c95c4573b6af6535cb6548d5378310271fe5e76461ee35011f2
     restart: unless-stopped
     environment:
       TZ: Asia/Shanghai
+    ports:
+      - "10625:80"
+    volumes:
+      - ./data:/var/www/html

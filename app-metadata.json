@@ -1,12 +1,11 @@
 {
   "name": "Vvveb CMS",
   "source": "https://www.vvveb.com",
-  "docker_image": "drupal/cms:byte",
-  "version": "byte",
+  "docker_image": "vvveb/vvvebcms@sha256:1a1fe077c6c29c95c4573b6af6535cb6548d5378310271fe5e76461ee35011f2",
+  "version": "digest-1a1fe077",
   "repository": "https://github.com/waskevin/tnas-app-vvveb-cms",
   "architectures": [
-    "linux/amd64",
-    "linux/arm64"
+    "linux/amd64"
   ],
-  "description": "Vvveb CMS container application prepared for TerraMaster TOS"
+  "description": "Vvveb CMS container application for TerraMaster TOS; the official Docker image currently provides amd64 only."
 }

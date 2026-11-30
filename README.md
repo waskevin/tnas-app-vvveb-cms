@@ -7,29 +7,30 @@ Vvveb CMS  是面向 TerraMaster TOS 的应用说明与部署文档。
 Vvveb CMS 是一个可在自有 NAS 上运行的容器应用。
 
 - 上游项目：https://www.vvveb.com
-- Docker 镜像：drupal/cms:byte
+- Docker 镜像：vvveb/vvvebcms@sha256:1a1fe077c6c29c95c4573b6af6535cb6548d5378310271fe5e76461ee35011f2
 - 项目仓库：https://github.com/waskevin/tnas-app-vvveb-cms
 
 ## 双架构支持
 
-本项目按双架构准备，目标平台为：
+当前官方 `vvveb/vvvebcms` 镜像仅确认提供 `linux/amd64`；在上游发布 arm64 镜像或完成可复现的 arm64 构建前，本项目不作为双架构候选。
+
+当前可验证平台为：
 
 - linux/amd64（x86_64）
-- linux/arm64（aarch64）
 
-镜像版本固定为 byte，不使用 latest。发布前应分别在 amd64 与 arm64 节点完成镜像拉取和启动检查。
+镜像按 digest 固定；当前官方 digest 仅确认提供 linux/amd64，不能宣称 arm64 兼容。
 
 ## Docker 运行示例
 
 ```bash
-docker run -d --name vvveb-cms --restart unless-stopped -e TZ=Asia/Shanghai drupal/cms:byte
+docker compose up -d
 ```
 
-如应用提供 Web UI，请根据上游文档和镜像暴露端口配置 TOS 应用端口映射；不要直接复用系统保留端口。数据目录应映射到 NAS 应用数据目录，以便升级和备份。
+Web 界面映射到 NAS 宿主端口 `10625`（容器端口 `80`），应用目录持久化到 `./data:/var/www/html`。
 
 ## 配置与数据
 
-- 配置项以官方镜像文档为准。
+- Vvveb CMS 文件与应用配置位于容器 `/var/www/html`，由 `./data` 持久化到 NAS。
 - 不在仓库、镜像或 compose 文件中写入密码、令牌和私钥。
 - 数据卷使用持久化目录，卸载时按用户选择保留或删除。
 
@@ -43,7 +44,7 @@ docker run -d --name vvveb-cms --restart unless-stopped -e TZ=Asia/Shanghai drup
 ## 相关链接
 
 - 上游：https://www.vvveb.com
-- 镜像：https://hub.docker.com/r/drupal/cms
+- 镜像：https://hub.docker.com/r/vvveb/vvvebcms
 
 ## 仓库文件
 
