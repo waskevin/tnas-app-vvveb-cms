@@ -12,7 +12,7 @@ Vvveb CMS 是一个可在自有 NAS 上运行的容器应用。
 
 ## 双架构支持
 
-当前官方 `vvveb/vvvebcms` 镜像仅确认提供 `linux/amd64`；在上游发布 arm64 镜像或完成可复现的 arm64 构建前，本项目不作为双架构候选。
+当前 Docker Hub digest 仅确认提供 `linux/amd64`。上游仓库提供 buildx 多架构构建命令，但本项目尚未获得可验证的 arm64 发布镜像，因此暂不作为双架构候选。
 
 当前可验证平台为：
 
